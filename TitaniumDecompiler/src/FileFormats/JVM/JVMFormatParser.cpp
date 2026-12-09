@@ -3,6 +3,7 @@
 #include <exception>
 #include <format>
 
+#include "Core/Target.h"
 #include "Core/Types.h"
 #include "FileFormats/JVM/AttributeStructures.h"
 #include "TitaniumLogger/Logger/Log.h"
@@ -27,6 +28,14 @@ bool JVMFormatParser::CanParse(std::span<const uint8_t> bytes) const {
 
     return bytes[0] == 0xCA && bytes[1] == 0xFE && bytes[2] == 0xBA &&
            bytes[3] == 0xBE;
+}
+
+Target JVMFormatParser::GetTarget() const {
+    return ArchInfo{.id = ArchId::JVM,
+                    .name = "JVM",
+                    .addressBits = 32,
+                    .littleEndian = false}
+        .WithFormat(FormatId::JvmClassFile);
 }
 
 std::vector<Section> JVMFormatParser::GetSections() const {

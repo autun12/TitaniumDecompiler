@@ -10,8 +10,11 @@ cc_library(
     ],
     visibility = ["//visibility:public"],
     deps = [
+        "//TitaniumDecompiler/src/Core:headers",
         "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
+        "//TitaniumDecompiler/src/Core/IR/Lifted:lifted_ir",
         "//TitaniumDecompiler/src/FileFormats/JVM:jvm_format",
+        "//TitaniumDecompiler/src/Formatting/Disassembly:jvm_disassembler_formatter",
         "//TitaniumDecompiler/src/Utils:utils",
     ],
 )

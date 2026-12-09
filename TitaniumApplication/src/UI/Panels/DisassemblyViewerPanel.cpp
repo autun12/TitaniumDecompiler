@@ -32,7 +32,7 @@ void DisassemblyViewerPanel::SetCursorPositionToFunction(int lineNumber) {
 }
 
 void DisassemblyViewerPanel::OnProjectLoaded(const ProjectContext& context) {
-    m_Disassembly = context.GetDisassemblyText();
+    m_Disassembly = context.GetCFGText();
     if (m_TextRenderer) {
         SetDisassemblyText(m_Disassembly);
     }

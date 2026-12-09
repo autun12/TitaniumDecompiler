@@ -1,9 +1,14 @@
 load("@rules_cc//cc:defs.bzl", "cc_library", "objc_library")
 
+# Core is the format- and architecture-independent layer.
+#
+# It must not depend on //TitaniumDecompiler/src/FileFormats/... or
+# //TitaniumDecompiler/src/Architectures/... . The concrete implementations of
+# the factory interfaces declared here live in
+# //TitaniumDecompiler/src/Factories:factories.
+
 cc_library(
     name = "core",
-    srcs = glob(["*.cpp"]),
-    # strip_include_prefix = "//TitaniumDecompiler/src",
     copts = [
         "-ITitaniumDecompiler/src",
         "-ITitaniumLogger/src",
@@ -14,12 +19,6 @@ cc_library(
     ],
     deps = [
         ":headers",
-        "//TitaniumDecompiler/src/Architectures/JVM:jvm",
-        "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
-        "//TitaniumDecompiler/src/FileFormats/JVM:jvm_format",
-        "//TitaniumDecompiler/src/Formatting/Disassembly:jvm_disassembler_formatter",
-        "//TitaniumDecompiler/src/Utils:utils",
-        "//TitaniumLogger/src/TitaniumLogger/Logger:titanium_logger",
     ],
 )
 
@@ -37,5 +36,7 @@ cc_library(
     ],
     deps = [
         "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
+        # DisassemblerFormatterFactory.h includes IDisassemblerFormatter.h.
+        "//TitaniumDecompiler/src/Formatting/Disassembly:disassembly_formatter",
     ],
 )

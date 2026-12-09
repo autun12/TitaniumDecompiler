@@ -1,7 +1,7 @@
-[16:49:12] [info] TitaniumRenderer: Creating window Titanium Decompiler (1280, 720)
-[16:49:13] [info] TitaniumRenderer: Metal Info:
-[16:49:13] [info] TitaniumRenderer:   Device Name: Apple M2
-[16:49:13] [info] TitaniumRenderer:   Low Power: No
-[16:49:13] [info] TitaniumRenderer: Initializing Metal Renderer API
-[16:49:23] [info] TitaniumDecompiler: JVM Class file fully read
-[16:49:23] [info] APP: HexViewer successfully cached 609 bytes from: Test7.class
+[10:03:43] [info] TitaniumRenderer: Creating window Titanium Decompiler (1280, 720)
+[10:03:43] [info] TitaniumRenderer: OpenGL Info:
+[10:03:43] [info] TitaniumRenderer:   Vendor: Intel
+[10:03:43] [info] TitaniumRenderer:   Renderer: Mesa Intel(R) Graphics (MTL)
+[10:03:43] [info] TitaniumRenderer:   Version: 4.6 (Core Profile) Mesa 26.3.1-arch1.2
+[10:03:49] [info] TitaniumDecompiler: JVM Class file fully read
+[10:03:49] [info] APP: HexViewer successfully cached 1554 bytes from: Counter.class

@@ -1,11 +1,12 @@
 #pragma once
 
-#include "FileFormats/JVM/AccessFlags.h"
-#include "FileFormats/JVM/ClassFileParser.h"
-#include "FileFormats/JVM/ConstantPool.h"
-#include "FileFormats/JVM/Instruction.h"
-// #include "TitaniumDecompiler/Decompiler/Decompiler.h"
-#include "Architectures/JVM/JVMDisassembler.h"
+// Public umbrella header.
+//
+// It may only expose the format- and architecture-independent Core
+// interfaces. Concrete format/architecture headers (file formats, parsers,
+// disassemblers, lifters) must be included directly by the code that needs
+// them; the concrete implementations live behind the factories in
+// //TitaniumDecompiler/src/Factories.
 #include "Core/FormatFactory.h"
 #include "Core/IFormatParser.h"
 #include "Core/Types.h"

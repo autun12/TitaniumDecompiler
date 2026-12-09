@@ -6,7 +6,7 @@
 
 namespace TitaniumDecompiler {
 struct CFG {
-    std::vector<IBasicBlock> blocks;
-    BlockId entryBlock = InvalidBlockId;
+    std::vector<BasicBlock> Blocks;
+    BlockId EntryBlock = InvalidBlockId;
 };
 }  // namespace TitaniumDecompiler

@@ -4,45 +4,48 @@ package(default_visibility = ["//visibility:public"])
 
 objc_library(
     name = "glfw_cocoa",
+    srcs = [
+        "src/cocoa_init.m",
+        "src/cocoa_joystick.m",
+        "src/cocoa_monitor.m",
+        "src/cocoa_window.m",
+        "src/macos_time.c",
+        "src/nsgl_context.m",
+        "src/posix_module.c",
+        "src/posix_thread.c",
+    ],
     hdrs = [
         "include/GLFW/glfw3.h",
         "include/GLFW/glfw3native.h",
         "src/cocoa_joystick.h",
         "src/cocoa_platform.h",
         "src/internal.h",
+        "src/macos_time.h",
+        "src/mappings.h",
+        "src/null_joystick.h",
+        "src/null_platform.h",
         "src/platform.h",
         "src/posix_thread.h",
-        "src/mappings.h",
-        "src/null_platform.h",
-        "src/macos_time.h",
-        "src/null_joystick.h",
-    ],
-    srcs = [
-        "src/cocoa_joystick.m",
-        "src/nsgl_context.m",
-        "src/cocoa_monitor.m",
-        "src/macos_time.c",
-        "src/cocoa_window.m",
-        "src/cocoa_init.m",
-        "src/posix_module.c",
-        "src/posix_thread.c",
-    ],
-    defines = [
-        "_GLFW_COCOA",
     ],
     copts = [
         "-fno-objc-arc",
         "-Wno-incompatible-function-pointer-types",
     ],
-    sdk_frameworks = [
-      "Cocoa",
-      "IOKit",
-      "CoreFoundation",
-      "QuartzCore",
-      "AppKit",
+    defines = [
+        "_GLFW_COCOA",
     ],
     linkopts = [
         "-Wno-incompatible-function-pointer-types",
+    ],
+    sdk_frameworks = [
+        "Cocoa",
+        "IOKit",
+        "CoreFoundation",
+        "QuartzCore",
+        "AppKit",
+    ],
+    target_compatible_with = [
+        "@platforms//os:macos",
     ],
     visibility = [
         "//visibility:private",
@@ -57,25 +60,25 @@ cc_library(
         "src/egl_context.c",
         "src/init.c",
         "src/input.c",
-        "src/osmesa_context.c",
         "src/monitor.c",
-        "src/vulkan.c",
-        "src/window.c",
         "src/null_init.c",
         "src/null_joystick.c",
         "src/null_monitor.c",
         "src/null_window.c",
+        "src/osmesa_context.c",
         "src/platform.c",
+        "src/vulkan.c",
+        "src/window.c",
     ] + select({
         "@platforms//os:windows": [
+            "src/wgl_context.c",
             "src/win32_init.c",
             "src/win32_joystick.c",
-            "src/win32_monitor.c",
             "src/win32_module.c",
+            "src/win32_monitor.c",
             "src/win32_thread.c",
             "src/win32_time.c",
             "src/win32_window.c",
-            "src/wgl_context.c",
         ],
         "@platforms//os:macos": [
             "src/macos_time.c",
@@ -84,15 +87,15 @@ cc_library(
         "@platforms//os:linux": [
             "src/glx_context.c",
             "src/linux_joystick.c",
-            "src/posix_thread.c",
-            "src/posix_time.c",
             "src/posix_module.c",
             "src/posix_poll.c",
+            "src/posix_thread.c",
+            "src/posix_time.c",
             "src/x11_init.c",
             "src/x11_monitor.c",
             "src/x11_window.c",
             "src/xkb_unicode.c",
-        ]
+        ],
     }),
     hdrs = [
         "include/GLFW/glfw3.h",
@@ -101,18 +104,18 @@ cc_library(
         "src/mappings.h",
     ] + select({
         "@platforms//os:windows": [
+            "src/null_joystick.h",
+            "src/null_platform.h",
+            "src/platform.h",
             "src/win32_joystick.h",
             "src/win32_platform.h",
-            "src/win32_time.h",
             "src/win32_thread.h",
-            "src/null_platform.h",
-            "src/null_joystick.h",
-            "src/platform.h",
+            "src/win32_time.h",
         ],
         "@platforms//os:macos": [
-            "src/macos_time.h",
             "src/cocoa_joystick.h",
             "src/cocoa_platform.h",
+            "src/macos_time.h",
             "src/null_joystick.h",
             "src/null_platform.h",
             "src/posix_thread.h",
@@ -120,25 +123,13 @@ cc_library(
         ],
         "@platforms//os:linux": [
             "src/linux_joystick.h",
+            "src/null_joystick.h",
+            "src/null_platform.h",
+            "src/platform.h",
+            "src/posix_poll.h",
             "src/posix_thread.h",
             "src/posix_time.h",
-            "src/posix_poll.h",
             "src/x11_platform.h",
-            "src/null_platform.h",
-            "src/null_joystick.h",
-            "src/platform.h",
-        ]
-    }),
-    defines = select({
-        "@platforms//os:windows": [
-            "_GLFW_WIN32",
-        ],
-        "@platforms//os:macos": [
-            "_GLFW_COCOA",
-        ],
-        "@platforms//os:linux": [
-            "_GLFW_HAS_XF86VM",
-            "_GLFW_X11",
         ],
     }),
     copts = select({
@@ -155,6 +146,18 @@ cc_library(
             "-Wno-implicit-int",
         ],
         "//conditions:default": [],
+    }),
+    defines = select({
+        "@platforms//os:windows": [
+            "_GLFW_WIN32",
+        ],
+        "@platforms//os:macos": [
+            "_GLFW_COCOA",
+        ],
+        "@platforms//os:linux": [
+            "_GLFW_HAS_XF86VM",
+            "_GLFW_X11",
+        ],
     }),
     linkopts = select({
         "@platforms//os:windows": [
@@ -174,13 +177,13 @@ cc_library(
         "@platforms//os:linux": [],
         "//conditions:default": [],
     }),
+    visibility = ["//visibility:private"],
     deps = select({
         "@platforms//os:macos": [
             ":glfw_cocoa",
         ],
         "//conditions:default": [],
     }),
-    visibility = ["//visibility:private"],
 )
 
 cc_library(
@@ -189,9 +192,9 @@ cc_library(
         "include/GLFW/glfw3.h",
         "include/GLFW/glfw3native.h",
     ],
+    strip_include_prefix = "include",
+    visibility = ["//visibility:public"],
     deps = [
         ":glfw_src",
     ],
-    strip_include_prefix = "include",
-    visibility = ["//visibility:public"],
 )

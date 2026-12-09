@@ -3,7 +3,6 @@
 #include <cstdint>
 
 #include "TitaniumRenderer/Core/Base.h"
-// #include <glm/glm.hpp>
 
 namespace TitaniumRenderer {
 struct Color {

@@ -1,0 +1,21 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "objc_library")
+
+cc_library(
+    name = "cfg_formatter",
+    srcs = [
+        "CFGFormatter.cpp",
+    ],
+    hdrs = [
+        "CFGFormatter.h",
+        "ICFGFormatter.h",
+    ],
+    copts = [
+        "-ITitaniumDecompiler/src",
+        "-ITitaniumLogger/src",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//TitaniumDecompiler/src/Core/CFG:cfg",
+        "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
+    ],
+)

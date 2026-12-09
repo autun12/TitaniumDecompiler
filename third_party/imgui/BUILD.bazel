@@ -36,6 +36,9 @@ objc_library(
         "-fno-objc-arc",
     ],
     includes = ["backends"],
+    target_compatible_with = [
+        "@platforms//os:macos",
+    ],
     visibility = ["//visibility:private"],
     deps = [
         ":imgui_core",
@@ -125,6 +128,9 @@ objc_library(
         "IOKit",
         "CoreVideo",
         "QuartzCore",
+    ],
+    target_compatible_with = [
+        "@platforms//os:macos",
     ],
     deps = [
         ":imgui",

@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+# Composition root.
+#
+# This is the only package allowed to name concrete file-format and
+# architecture implementations. Core and every Core subpackage stay free of
+# //TitaniumDecompiler/src/FileFormats/... and //TitaniumDecompiler/src/Architectures/...
+# dependencies so that a new format or ISA can be added here without touching
+# the shared layers.
+
+cc_library(
+    name = "factories",
+    srcs = glob([
+        "*.cpp",
+    ]),
+    copts = [
+        "-ITitaniumDecompiler/src",
+        # The factory headers still live in Core.
+        "-ITitaniumDecompiler/src/Core",
+        "-ITitaniumLogger/src",
+    ],
+    includes = ["//TitaniumDecompiler/src"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//TitaniumDecompiler/src/Architectures/JVM:jvm",
+        "//TitaniumDecompiler/src/Core:headers",
+        "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
+        "//TitaniumDecompiler/src/FileFormats/JVM:jvm_format",
+        "//TitaniumDecompiler/src/Formatting/Disassembly:jvm_disassembler_formatter",
+    ],
+)

@@ -3,6 +3,7 @@
 #include <filesystem>
 #include <span>
 
+#include "Core/Target.h"
 #include "Types.h"
 
 namespace TitaniumDecompiler {
@@ -13,6 +14,7 @@ public:
     virtual bool CanParse(std::span<const uint8_t> data) const = 0;
 
     virtual std::string_view GetFormatName() const = 0;
+    virtual Target GetTarget() const = 0;
     virtual std::vector<Section> GetSections() const = 0;
     virtual std::vector<Symbol> GetSymbols() const = 0;
 };

@@ -4,14 +4,23 @@ cc_library(
     name = "cfg",
     srcs = [
         "CFGBuilder.cpp",
+        "CFGNormalizer.cpp",
     ],
     hdrs = [
         "CFG.h",
         "CFGBuilder.h",
+        "CFGNormalizer.h",
     ],
+    copts = [
+        "-ITitaniumDecompiler/src",
+        "-ITitaniumLogger/src",
+    ],
+    includes = ["//TitaniumDecompiler/src"],
     visibility = ["//visibility:public"],
     deps = [
         "//TitaniumDecompiler/src/Core:core",
+        "//TitaniumDecompiler/src/Core:headers",
         "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
+        "//TitaniumLogger/src/TitaniumLogger/Logger:titanium_logger",
     ],
 )

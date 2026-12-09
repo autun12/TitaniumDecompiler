@@ -10,10 +10,15 @@ cc_library(
         "//TitaniumApplication/src:__subpackages__",
         "//TitaniumTests/TitaniumDecompilerTests:__subpackages__",
     ],
+    # TitaniumDecompiler.h exposes only Core/ interfaces, so this target must
+    # not name a concrete architecture or file format. The composition root
+    # (//TitaniumDecompiler/src/Factories:factories) is what pulls the concrete
+    # JVM (or any future) implementation in for linking.
     deps = [
-        "//TitaniumDecompiler/src/Architectures/JVM:jvm",
         "//TitaniumDecompiler/src/Core:core",
-        "//TitaniumDecompiler/src/FileFormats/JVM:jvm_format",
-        "//TitaniumDecompiler/src/TitaniumDecompiler/Decompiler:decompiler",
+        "//TitaniumDecompiler/src/Core/Analysis:analysis",
+        "//TitaniumDecompiler/src/Factories:factories",
+        "//TitaniumDecompiler/src/Formatting/CFG:cfg_formatter",
+        # "//TitaniumDecompiler/src/TitaniumDecompiler/Decompiler:decompiler",
     ],
 )

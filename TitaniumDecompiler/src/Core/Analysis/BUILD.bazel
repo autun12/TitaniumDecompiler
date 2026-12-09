@@ -1,0 +1,22 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "objc_library")
+
+cc_library(
+    name = "analysis",
+    hdrs = [
+        "DecodedFunction.h",
+    ],
+    # strip_include_prefix = "//TitaniumDecompiler/src",
+    copts = [
+        "-ITitaniumDecompiler/src",
+        "-ITitaniumLogger/src",
+    ],
+    includes = ["//TitaniumDecompiler/src"],
+    visibility = [
+        "//visibility:public",
+    ],
+    deps = [
+        "//TitaniumDecompiler/src/Core/CFG:cfg",
+        "//TitaniumDecompiler/src/Core/Disassembly:disassembly",
+        "//TitaniumLogger/src/TitaniumLogger/Logger:titanium_logger",
+    ],
+)

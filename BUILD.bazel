@@ -6,3 +6,14 @@ platform(
         "@bazel_tools//tools/cpp:clang-cl",
     ],
 )
+
+# Shortcut for regenerating compile_commands.json at the workspace root:
+#   bazel run //:compile_commands
+# Same behavior as `bazel run @hedron_compile_commands//:refresh_all`; extra flags
+# still go after `--`, e.g. `bazel run //:compile_commands -- --config=asan`.
+# Pass `targets = ...` here to limit generation to specific top-level targets.
+load("@hedron_compile_commands//:refresh_compile_commands.bzl", "refresh_compile_commands")
+
+refresh_compile_commands(
+    name = "compile_commands",
+)

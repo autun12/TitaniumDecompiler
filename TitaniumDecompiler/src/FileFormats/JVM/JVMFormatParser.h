@@ -6,6 +6,7 @@
 
 #include "ClassFileParser.h"
 #include "Core/IFormatParser.h"
+#include "Core/Target.h"
 
 namespace TitaniumDecompiler {
 
@@ -25,6 +26,7 @@ public:
     bool Load(const std::filesystem::path& path) override;
     bool CanParse(const std::span<const uint8_t> bytes) const override;
 
+    Target GetTarget() const override;
     std::string_view GetFormatName() const override { return "JVM ClassFile"; }
     std::vector<Section> GetSections() const override;
     std::vector<Symbol> GetSymbols() const override;

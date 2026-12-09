@@ -6,8 +6,6 @@
 #include <string>
 #include <vector>
 
-#include "Core/Disassembly/DecodedInsn.h"
-
 namespace TitaniumDecompiler {
 struct Symbol {
     std::string Name;
@@ -44,21 +42,13 @@ constexpr InstructionId InvalidInstructionId =
     std::numeric_limits<InstructionId>::max();
 constexpr BlockId InvalidBlockId = std::numeric_limits<BlockId>::max();
 
-struct IBasicBlock {
-    BlockId id;
-    uint64_t startAddr;
-    uint64_t endAddr;
+struct BasicBlock {
+    BlockId Id;
+    uint64_t StartAddr;
+    uint64_t EndAddr;
 
-    std::vector<InstructionId> instructions;
-    std::vector<BlockId> successors;
-    std::vector<BlockId> predecessors;
-};
-
-struct DecodedFunction {
-    std::string name;
-    std::string signature;
-
-    std::vector<DecodedInsn> instructions;
-    // CFG cfg;
+    std::vector<InstructionId> Instructions;
+    std::vector<BlockId> Successors;
+    std::vector<BlockId> Predecessors;
 };
 }  // namespace TitaniumDecompiler

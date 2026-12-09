@@ -1,12 +1,12 @@
 filegroup(
     name = "test_files",
-    srcs = glob(["*.class"]),
+    srcs = glob(["out/*.class"]),
     visibility = ["//visibility:public"],
 )
 
 filegroup(
     name = "jar_test_files",
-    srcs = glob(["*.jar"]),
+    srcs = glob(["TestJarFile/*.jar"]),
     visibility = ["//visibility:public"],
 )
 
@@ -23,4 +23,3 @@ exports_files(
     ["TestJarFile/TestJarFile.jar"],
     visibility = ["//visibility:public"],
 )
-
